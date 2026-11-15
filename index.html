@@ -14,28 +14,12 @@
 <style>
   :root{--navy:#0A2A66;--blue:#1757C2;--gold:#F6B91A;--gold2:#FFE08A}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;background:var(--navy);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  html,body{height:100%;background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 70%,#2F7BEA 100%);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .15s}
   #app.ready{opacity:1}
-  #splash{position:fixed;inset:0;display:grid;place-items:center;text-align:center;color:#fff;
-    background:linear-gradient(160deg,var(--navy),var(--blue));transition:opacity .15s,visibility .15s;padding:24px}
-  #splash.done{opacity:0;visibility:hidden}
-  .spin{width:48px;height:48px;border-radius:50%;border:5px solid rgba(255,224,138,.35);border-top-color:var(--gold);margin:0 auto 18px;animation:r .8s linear infinite}
-  @keyframes r{to{transform:rotate(360deg)}}
-  h1{font-size:22px;letter-spacing:.01em}
-  p{color:#CFE0FF;margin-top:6px;font-size:14px}
-  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
 </head>
 <body>
-
-<div id="splash">
-  <div>
-    <div class="spin" role="status" aria-label="Memuat"></div>
-    <h1>SUKO mBANGUN DESO</h1>
-    <p>Memuat aplikasi…</p>
-  </div>
-</div>
 
 <iframe id="app" src="https://script.google.com/macros/s/AKfycbyivSKeZ4KQFYpyNabfUvUMmhkmP0kNQ85jWSrhTDIY5itO8xhjx3usj9W8lmFmOZSV/exec" title="SUKO mBANGUN DESO" allow="fullscreen; clipboard-write"
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -48,11 +32,9 @@
   var GAS_URL = 'https://script.google.com/macros/s/AKfycbyivSKeZ4KQFYpyNabfUvUMmhkmP0kNQ85jWSrhTDIY5itO8xhjx3usj9W8lmFmOZSV/exec';
 
   var frame = document.getElementById('app');
-  var splash = document.getElementById('splash');
 
   frame.addEventListener('load', function () {
     frame.classList.add('ready');
-    splash.classList.add('done');
   });
 </script>
 </body>
