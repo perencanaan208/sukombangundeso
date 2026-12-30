@@ -454,6 +454,17 @@ td .s{font-size:12px;color:var(--mut)}
 .balls i:nth-child(1){background:#2F7BEA}
 .balls i:nth-child(2){background:#F6B91A}
 .balls i:nth-child(3){background:#E8505B}
+.swl{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:18px;background:rgba(7,27,69,.55);backdrop-filter:blur(5px);cursor:pointer}
+.swl-card{position:relative;width:min(460px,100%);padding:34px 30px 30px;border-radius:30px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(420px 220px at 85% -10%,rgba(246,185,26,.38),transparent 70%),radial-gradient(380px 260px at -10% 110%,rgba(47,123,234,.55),transparent 70%),linear-gradient(160deg,#0A2A66,#1757C2);box-shadow:0 30px 80px rgba(3,15,45,.55),inset 0 0 0 1px rgba(255,255,255,.12)}
+.swl-card.bye{background:radial-gradient(420px 220px at 85% -10%,rgba(255,224,138,.3),transparent 70%),radial-gradient(380px 260px at -10% 110%,rgba(30,158,98,.35),transparent 70%),linear-gradient(160deg,#0A2A66,#12408F)}
+.swl-logo{height:92px;width:auto;display:block;margin:0 auto 14px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.swl-hi{color:var(--gold2);font-weight:700;letter-spacing:.06em;font-size:15px}
+.swl-nm{font-family:var(--hf);font-weight:800;font-size:clamp(25px,6vw,32px);line-height:1.15;margin:6px 0 12px;overflow-wrap:anywhere}
+.swl-role{display:inline-block;padding:6px 15px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-weight:700;font-size:13px}
+.swl-msg{margin:16px auto 0;max-width:340px;font-size:14.5px;line-height:1.55;color:#DCE8FF}
+.swl-date{margin-top:14px;font-size:12.5px;color:#9DB6E6;letter-spacing:.03em}
+.swl-bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:left}
+.swl-dot{position:absolute;border-radius:50%;pointer-events:none;opacity:0}
 .balls.css i{animation:bball .62s cubic-bezier(.45,0,.55,1) infinite alternate}.balls.css i:nth-child(2){animation-delay:.16s}.balls.css i:nth-child(3){animation-delay:.32s}   /* cadangan bila browser tidak mendukung Web Animations */
 @keyframes bball{from{transform:translateY(0) scale(1.14,.86)}to{transform:translateY(-38px) scale(.96,1.04)}}
 @keyframes bpop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
@@ -1156,12 +1167,52 @@ function doLogin(){
     if(!r.ok){$('lerr').textContent=r.msg;$('lerr').classList.remove('hide');return}
     try{offerSave(u,p,r.user||{})}catch(e){}
     $('lp').value='';enterApp(r);
+    try{showWelcome('hi',r.user||{})}catch(e){}
   }).catch(function(e){b.disabled=false;b.textContent='Masuk';$('lerr').textContent='Gagal terhubung: '+e.message;$('lerr').classList.remove('hide')});
+}
+/* sambutan di tengah layar setelah login & pesan perpisahan setelah logout (animasi lewat Web Animations API) */
+function sapaWaktu(){var h=new Date().getHours();return h>=4&&h<11?'pagi':(h<15?'siang':(h<18?'sore':'malam'))}
+function tglPanjang(){try{return new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){return ''}}
+function showWelcome(kind,u){
+  var old=$('swl');if(old)old.remove();
+  var bye=kind==='bye',logo=(document.querySelector('.tb-logo')||{}).src||'';
+  var role=(ROLE_NAMA[u.role]||'')+(u.desa?' · Desa '+u.desa:'');
+  var g=document.createElement('div');g.id='swl';g.className='swl';g.setAttribute('role','status');
+  g.innerHTML='<div class="swl-card'+(bye?' bye':'')+'">'
+    +(logo?'<img class="swl-logo" alt="" src="'+logo+'">':'')
+    +'<div class="swl-hi">'+(bye?'TERIMA KASIH':'SELAMAT '+sapaWaktu().toUpperCase())+'</div>'
+    +'<div class="swl-nm">'+esc(u.nama||'Pengguna')+'</div>'
+    +(role?'<span class="swl-role">'+esc(role)+'</span>':'')
+    +'<p class="swl-msg">'+(bye?'Anda sudah keluar dengan aman. Sampai jumpa kembali, semoga pembangunan desa terus berjalan lancar.':'Selamat bekerja. Mari pantau dan catat kemajuan pembangunan desa bersama-sama.')+'</p>'
+    +'<div class="swl-date">'+esc(tglPanjang())+'</div><div class="swl-bar"></div></div>';
+  document.body.appendChild(g);
+  var card=g.querySelector('.swl-card'),rise=function(el,d,dy){if(!el||!el.animate)return;el.style.opacity=0;el.animate([{opacity:0,transform:'translateY('+(dy||16)+'px)'},{opacity:1,transform:'none'}],{duration:620,delay:d,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})};
+  if(card.animate){
+    g.animate([{opacity:0},{opacity:1}],{duration:260,fill:'forwards'});
+    card.animate([{opacity:0,transform:'translateY(26px) scale(.9)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.2,.9,.3,1.15)',fill:'forwards'});
+    var lg=g.querySelector('.swl-logo');if(lg){lg.style.opacity=0;lg.animate([{opacity:0,transform:'scale(.5) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:720,delay:150,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'forwards'})}
+    [['.swl-hi',300],['.swl-nm',400],['.swl-role',520],['.swl-msg',620],['.swl-date',720]].forEach(function(x){rise(g.querySelector(x[0]),x[1])});
+    /* percikan titik kecil yang melayang naik */
+    var cols=['#F6B91A','#FFE08A','#2F7BEA','#FFFFFF'];
+    for(var i=0;i<14;i++){
+      var d=document.createElement('i');d.className='swl-dot';var sz=5+Math.random()*7;
+      d.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(6+Math.random()*88)+'%;bottom:-10px;background:'+cols[i%4];
+      card.appendChild(d);
+      d.animate([{opacity:0,transform:'translateY(0)'},{opacity:.9,offset:.25},{opacity:0,transform:'translateY(-'+(160+Math.random()*190)+'px)'}],{duration:2200+Math.random()*1600,delay:250+Math.random()*900,easing:'ease-out',fill:'forwards'});
+    }
+    var bar=g.querySelector('.swl-bar');bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:3400,easing:'linear',fill:'forwards'});
+  }
+  var gone=false,tm,close=function(){
+    if(gone)return;gone=true;clearTimeout(tm);document.removeEventListener('keydown',kk,true);
+    if(g.animate)g.animate([{opacity:1},{opacity:0}],{duration:320,fill:'forwards'}).onfinish=function(){g.remove()};else g.remove();
+  },kk=function(e){if(e.key==='Escape'||e.key==='Enter')close()};
+  g.onclick=close;document.addEventListener('keydown',kk,true);
+  tm=setTimeout(close,3500);
 }
 function doLogout(silent){
   if(!silent&&S.bgN>0){if(!S.bgOut){S.bgOut=1;toast('Menunggu unggahan selesai, lalu keluar…','ok');var iv=setInterval(function(){if(!S.bgN){clearInterval(iv);S.bgOut=0;doLogout(false)}},500)}return}
   if(S.token&&!silent){var _tk=S.token;api('pingOffline',_tk).catch(function(){}).then(function(){return api('logout',_tk)}).catch(function(){})}
-  var wasIn=!!S.token;cClear(true);store('sbd_sess',null);closeModal();setPushed(false);enterGuest();if(wasIn&&!silent)toast('Anda sudah keluar.','ok');
+  var wasIn=!!S.token,whoOut=S.user||{};cClear(true);store('sbd_sess',null);closeModal();setPushed(false);enterGuest();if(wasIn&&!silent)showWelcome('bye',whoOut);
 }
 
 /* efek bola naik-turun otomatis muncul saat tombol berubah menjadi "Memeriksa…", "Menyimpan…", "Mengunggah…", "Menghapus…", "Mengubah…" */
