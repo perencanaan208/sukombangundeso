@@ -9,7 +9,8 @@ suko-mbangun-deso/
 ├── vercel.json           ← header keamanan + pengaturan manifest & service worker
 ├── manifest.webmanifest  ← data aplikasi agar bisa dipasang di HP (PWA)
 ├── sw.js                 ← service worker (aplikasi bisa dipasang, halaman tersimpan untuk cadangan offline)
-└── icons/                ← ikon aplikasi (192, 512, maskable, iOS, favicon)
+├── icon-192.png, icon-512.png, maskable-192.png, maskable-512.png   ← ikon aplikasi
+└── apple-touch-icon.png, favicon-32.png, favicon-48.png            ← ikon iPhone & tab browser
 ```
 
 ## Cara memperbarui

@@ -2,12 +2,13 @@
  * - Halaman utama: ambil dari jaringan lebih dulu (supaya pembaruan langsung tampil), cadangan dari simpanan saat tidak ada internet.
  * - Aset statis (ikon, manifest): dari simpanan sambil diperbarui di latar belakang.
  * - Permintaan data (POST ke Apps Script), foto Drive, font, dan pustaka CDN TIDAK disentuh sama sekali. */
-const VERSI = 'sbd-v1';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
-               '/icons/maskable-192.png', '/icons/maskable-512.png', '/icons/favicon-32.png'];
+const VERSI = 'sbd-v2';
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png',
+               '/maskable-192.png', '/maskable-512.png', '/favicon-32.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSI).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // tiap berkas disimpan sendiri-sendiri: satu berkas yang gagal tidak menggagalkan pemasangan service worker
+  e.waitUntil(caches.open(VERSI).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
