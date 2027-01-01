@@ -335,7 +335,16 @@ main{flex:1;margin-left:var(--rail);min-width:0;padding:calc(var(--top) + 24px) 
 main{transition:margin-left .22s ease}
 #app.pushed main{margin-left:236px}
 #app.pushed .topbar{left:236px}
-.acc-wrap{display:none!important}   /* profil kini ada di top bar kanan */
+.acc-wrap{display:none!important}
+.tb-user{display:none!important}   /* chip admin di bilah atas dipindah ke kartu profil di bagian atas sidebar */
+.rprof{display:flex;align-items:center;gap:12px;margin:2px 2px 14px;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18);color:#fff;min-width:0}
+.rprof.hide{display:none}
+.rprof .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 0 0 3px rgba(246,185,26,.28)}
+.rprof .tx{min-width:0;line-height:1.25}
+.rprof .tx b{display:block;font-size:14px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rprof .tx small{display:block;margin-top:2px;font-size:12px;color:#B8CCF2;overflow-wrap:anywhere}
+#rail:not(.pushed):not(.open) .rprof{justify-content:center;padding:8px 0;background:none;border-color:transparent}
+#rail:not(.pushed):not(.open) .rprof .tx{display:none}
 .tb-user{position:relative;margin-left:auto;display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;border-radius:999px;background:#EEF3FC;min-width:0;max-width:46%}
 .tb-user.hide{display:none}
 .tb-user .av{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#0A2A66;color:#F6B91A;display:grid;place-items:center;font-weight:800;font-size:16px}
@@ -759,14 +768,7 @@ table.mt td{font-size:13px}
 #acl .ac-x:hover{background:#FDE3E3;color:var(--bad)}
 #acl .ac-f{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:4px;padding:8px 10px 4px;font-size:12.5px;color:var(--mut)}
 #acl .ac-f button{color:var(--bad);font-weight:700;font-size:12.5px}
-#savep{position:fixed;right:20px;bottom:20px;z-index:300;width:min(370px,calc(100vw - 24px));background:#fff;border-radius:16px;border-left:5px solid var(--gold);box-shadow:0 14px 40px rgba(10,42,102,.28);padding:14px 16px}
-#savep b{display:block;color:var(--navy);font-size:15px}
-#savep p{margin:4px 0 12px;font-size:12.5px;color:var(--mut);line-height:1.45}
-#savep .sp-b{display:flex;gap:8px;justify-content:flex-end}
-#savep button{height:38px;padding:0 16px;border-radius:10px;font-weight:700;font-size:14px}
-#savep .no{background:var(--sky);color:var(--blue)}
-#savep .ok{background:var(--gold);color:var(--navy)}
-@media(max-width:700px){#acl{max-height:240px}#savep{left:12px;right:12px;width:auto;bottom:calc(var(--bnav) + env(safe-area-inset-bottom,0px) + 12px)}}
+@media(max-width:700px){#acl{max-height:240px}}
 
 /* ---------- HP: bar bawah tetap terlihat saat menu terbuka + tombol tutup di tengah ---------- */
 @media(max-width:700px){
@@ -824,40 +826,17 @@ table.mt td{font-size:13px}
   #app.pushed table.rt td[data-label*="anggaran"]{font-size:11px}
 }
 
-/* ---------- HP: tombol Masuk/Keluar dipindah dari bilah atas ke navigasi bawah (Beranda, Galeri | + | Menu, Masuk) ---------- */
+/* ---------- HP: bilah atas longgar. Tombol bulat Masuk/Keluar di kanan atas; identitas admin ada di lembar Menu ---------- */
 @media(max-width:700px){
-  .tb-login{display:none!important}
-  #mnav{padding-left:6px;padding-right:6px}
-  #mnav button{min-width:0;flex:1 1 0;padding:0 2px}
-  #mnav #madd{flex:0 0 84px;min-width:84px}
-  #mnav #mauth.in{color:var(--ok)}
-  #mnav #mauth.out{color:var(--bad)}
-  #mnav #mauth .mai{display:flex}
+  .tb-user{display:none!important}
+  .tb-login{display:grid;margin-left:auto}
+  .tb-user:not(.hide)+.tb-login{margin-left:auto}
+  .tb-on:not(.hide)~.tb-login,.tb-bell:not(.hide)~.tb-login{margin-left:0!important}
+  #msheet .mwho{display:flex;align-items:center;gap:12px}
+  #msheet .mwho .mav{flex:none;width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:18px}
+  #msheet .mwho .mtx{min-width:0}
+  #msheet .mwho .mtx span{display:block}
 }
-.pwab{position:fixed;z-index:120;left:50%;bottom:20px;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:#fff;border:2px solid var(--gold);box-shadow:0 16px 44px rgba(10,42,102,.32)}
-.pwab>img{width:52px;height:52px;border-radius:14px;flex:none}
-.pwab .pwt{flex:1;min-width:0;line-height:1.3}
-.pwab .pwt b{display:block;color:var(--navy);font-family:var(--hf);font-size:15px}
-.pwab .pwt span{display:block;margin-top:2px;color:var(--mut);font-size:12.5px}
-.pwab .pwt span b{display:inline;font-size:inherit;font-family:inherit;color:var(--ink)}
-.pwa-a{display:flex;flex-direction:column;gap:6px;flex:none}
-.pwa-a button{padding:8px 16px;border-radius:12px;font-weight:800;font-size:13px}
-.pwa-a .pwy{background:var(--gold);color:var(--navy)}
-.pwa-a .pwn{background:var(--sky);color:var(--blue)}
-@media(max-width:700px){.pwab{bottom:calc(var(--bnav) + env(safe-area-inset-bottom,0px) + 14px)}}
-/* HP: jendela isian tidak boleh lebih lebar dari layar (tombol Simpan tetap terlihat & bisa diklik); isi yang lebar digeser di dalam jendela */
-@media(max-width:700px){
-  #modal{overflow-x:hidden}
-  #modal .mbox{width:100%;min-width:0;max-width:100vw!important;box-sizing:border-box;overflow-x:hidden}
-  #modal .mbox .mbody{min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  #modal .mbox .mbody>*{max-width:100%}
-  #modal .mbox .mbody table{max-width:none}
-  #modal .mbox .mbody input,#modal .mbox .mbody select,#modal .mbox .mbody textarea{max-width:100%;min-width:0}
-  #modal .mfoot{display:flex;flex-wrap:wrap;gap:8px;left:0;right:0;width:100%;box-sizing:border-box;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-  #modal .mfoot .btn{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px;white-space:normal;text-align:center}
-}
-.tglchip{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 15px 7px 12px;border-radius:99px;background:linear-gradient(135deg,#FFF3C4,#FFE08A);color:#5C4000;font-weight:800;font-size:13.5px;box-shadow:0 3px 10px rgba(246,185,26,.28)}
-.tglchip svg{flex:none}
 .minst{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:13px;border-radius:14px;background:var(--gold);color:var(--navy);font-weight:800;font-size:14.5px;box-shadow:0 6px 16px rgba(246,185,26,.35)}
 /* ---------- HP: tombol + (Tambah saran/usulan) menonjol di tengah navigasi bawah, dengan keterangan di bawahnya ---------- */
 @media(max-width:700px){
@@ -975,6 +954,7 @@ table.mt td{font-size:13px}
     <button type="button" class="tb-login in" id="tblogin" aria-label="Masuk admin" title="Masuk admin"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></button>
   </header>
   <nav class="rail" id="rail" aria-label="Menu utama">
+    <div class="rprof hide" id="rprof" title="Akun yang sedang login"></div>
     <div class="nav" id="nav"></div>
     <div class="acc-wrap">
       <div id="pop" class="pop hide"></div>
@@ -989,10 +969,8 @@ table.mt td{font-size:13px}
   <div class="scrim" id="scrim"></div>
   <nav id="mnav" aria-label="Navigasi bawah">
     <button type="button" id="mhome" aria-label="Beranda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Beranda</span></button>
-    <button type="button" id="mgal" aria-label="Galeri foto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10.5" r="1.6"/><path d="M21 16l-5-5L8 19"/></svg><span>Galeri</span></button>
     <button type="button" id="madd" aria-label="Tambah saran/usulan"><span class="mc"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="ml">Saran/usulan</span></button>
     <button type="button" id="mmenu" aria-label="Buka menu" aria-haspopup="true" aria-expanded="false" aria-controls="msheet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Menu</span></button>
-    <button type="button" id="mauth" class="in" aria-label="Masuk admin"><span class="mai"></span><span class="mal">Masuk</span></button>
     <button type="button" id="mclose" aria-label="Tutup menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </nav>
   <div id="msc"></div>
@@ -1002,11 +980,6 @@ table.mt td{font-size:13px}
 
 <div id="modal" class="hide" role="dialog" aria-modal="true"></div>
 <div id="dlg" class="hide" role="alertdialog" aria-modal="true"></div>
-<div id="savep" class="hide" role="alertdialog" aria-label="Simpan akun">
-  <b id="savet">Simpan akun di perangkat ini?</b>
-  <p>Username dan password disimpan terenkripsi agar login berikutnya cukup memilih akun. Jangan aktifkan di komputer atau HP bersama.</p>
-  <div class="sp-b"><button type="button" class="no" id="saveno">Tidak sekarang</button><button type="button" class="ok" id="saveyes">Simpan</button></div>
-</div>
 <div id="busy" class="hide" role="status" aria-live="polite"><div class="bcard"><div class="balls" aria-hidden="true"><i></i><i></i><i></i></div><p id="busymsg"></p><small>Mohon tunggu sebentar</small></div></div>
 <div id="toast" aria-live="polite"></div>
 
@@ -1173,7 +1146,6 @@ function applyMode(){
   ab.querySelector('.ico').innerHTML=svg(g?LOGIN_IC:LOGOUT_IC,18);
   ab.querySelector('.lbl').textContent=g?'Masuk admin':'Keluar';
   ab.setAttribute('aria-label',g?'Masuk sebagai admin':'Keluar dari aplikasi');
-  var ma=$('mauth');if(ma){ma.classList.toggle('in',g);ma.classList.toggle('out',!g);ma.querySelector('.mai').innerHTML=svg(g?LOGIN_IC:LOGOUT_IC,24);ma.querySelector('.mal').textContent=g?'Masuk':'Keluar';ma.setAttribute('aria-label',g?'Masuk admin':'Keluar dari aplikasi')}
 }
 function enterGuest(){
   S.psn=null;S.bell=null;S.pend=null;S.pendOps=0;S.sek=null;S.dok=null;S.lap=null;S.flap=null;S.ttd=null;S.ttdLoaded=false;S.fsek=null;S.sekView='list';
@@ -1210,7 +1182,6 @@ function doLogin(){
   api('login',u,p).then(function(r){
     b.disabled=false;b.textContent='Masuk';
     if(!r.ok){$('lerr').textContent=r.msg;$('lerr').classList.remove('hide');return}
-    try{offerSave(u,p,r.user||{})}catch(e){}
     $('lp').value='';enterApp(r);
     try{showWelcome('hi',r.user||{})}catch(e){}
   }).catch(function(e){b.disabled=false;b.textContent='Masuk';$('lerr').textContent='Gagal terhubung: '+e.message;$('lerr').classList.remove('hide')});
@@ -1320,6 +1291,15 @@ function buildNav(){
       tu.innerHTML='<span class="av" aria-hidden="true">'+esc(nm.trim().charAt(0).toUpperCase()||'?')+'</span><span class="tx"><b>'+esc(nm)+'</b>'+(dup?'':'<small>'+rn+(S.user.desa?' · '+esc(S.user.desa):'')+'</small>')+'</span>'
         +'';
       tu.onclick=null;
+    }
+  }
+  var rp=$('rprof');
+  if(rp){
+    if(isGuest()){rp.classList.add('hide');rp.innerHTML=''}
+    else{
+      var rn2=ROLE_NAMA[S.user.role]||'',nm2=String(S.user.nama||''),dup2=nm2.toLowerCase().indexOf(rn2.toLowerCase())>=0;
+      rp.innerHTML='<span class="av" aria-hidden="true">'+esc(nm2.trim().charAt(0).toUpperCase()||'?')+'</span><span class="tx"><b>'+esc(nm2)+'</b><small>'+(dup2?'':esc(rn2)+(S.user.desa?' · ':''))+(S.user.desa?'Desa '+esc(S.user.desa):(dup2?esc(rn2):''))+'</small></span>';
+      rp.classList.remove('hide');
     }
   }
   if(isGuest()){$('pop').innerHTML='';return}
@@ -5083,25 +5063,6 @@ function getAKey(){
 }
 function encPw(p){return getAKey().then(function(k){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(p)).then(function(ct){var o=new Uint8Array(12+ct.byteLength);o.set(iv,0);o.set(new Uint8Array(ct),12);return b64e(o)})})}
 function decPw(t){return getAKey().then(function(k){var a=b64d(t);return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12)).then(function(pt){return new TextDecoder().decode(pt)})})}
-/* tawaran simpan setelah login berhasil (seperti "Simpan password?" milik browser) */
-function offerSave(u,p,user){
-  return;   /* tawaran simpan akun setelah login dinonaktifkan */
-  var ex=lsGet().filter(function(x){return String(x.u).toLowerCase()===u.toLowerCase()})[0];
-  var show=function(upd){setTimeout(function(){acPend={u:u,p:p,user:user||{}};$('savet').textContent=upd?'Perbarui password tersimpan?':'Simpan akun di perangkat ini?';$('savep').classList.remove('hide');clearTimeout(acTm);acTm=setTimeout(acPromptClose,20000)},700)};
-  getAKey().then(function(){
-    if(!ex||!ex.pw){show(false);return}
-    decPw(ex.pw).then(function(pw){if(pw!==p)show(true)}).catch(function(){show(true)});
-  }).catch(function(){});   // perangkat/browser tidak mendukung: lewati
-}
-function acPromptClose(){clearTimeout(acTm);acPend=null;$('savep').classList.add('hide')}
-function acSave(){
-  var d=acPend;if(!d)return;acPromptClose();
-  encPw(d.p).then(function(c){
-    var a=lsGet().filter(function(x){return String(x.u).toLowerCase()!==d.u.toLowerCase()});
-    a.unshift({u:d.u,nama:d.user.nama||d.u,role:d.user.role||'',desa:d.user.desa||'',pw:c,t:Date.now()});
-    lsSet(a.slice(0,AMAX));toast('Akun disimpan di perangkat ini.','ok');
-  }).catch(function(){toast('Akun tidak dapat disimpan di perangkat ini.','err')});
-}
 function acHide(){$('acl').classList.add('hide');acDelAll=0}
 function acRender(){
   var box=$('acl'),all=lsGet(),q=$('lu').value.trim().toLowerCase();
@@ -5132,7 +5093,6 @@ function acPick(u){
   lu.addEventListener('focus',acRender);lu.addEventListener('click',acRender);lu.addEventListener('input',acRender);
   lu.addEventListener('blur',function(){setTimeout(acHide,180)});
   lu.addEventListener('keydown',function(e){if(e.key==='Escape')acHide()});
-  $('saveyes').onclick=acSave;$('saveno').onclick=acPromptClose;
 })();
 $('lback').onclick=enterGuest;
 $('tblogin').onclick=function(){$('authbtn').click()};
@@ -5158,8 +5118,7 @@ function syncMnav(p){
   p=p||S.page||'beranda';var open=document.body.classList.contains('msopen');
   if($('mhome'))$('mhome').classList.toggle('on',p==='beranda');
   if($('madd'))$('madd').classList.toggle('on',p==='usulan');
-  if($('mgal'))$('mgal').classList.toggle('on',p==='galeri');
-  if($('mmenu'))$('mmenu').classList.toggle('on',open||(p!=='beranda'&&p!=='galeri'));
+  if($('mmenu'))$('mmenu').classList.toggle('on',open||p!=='beranda');
   [].forEach.call(document.querySelectorAll('#msheet .mt'),function(b){b.classList.toggle('on',b.dataset.p===p||(p==='proposal'&&b.dataset.p==='pendapatan'))});
 }
 /* PWA: tombol "Pasang aplikasi" muncul bila browser menyatakan aplikasi bisa dipasang */
@@ -5195,7 +5154,7 @@ window.addEventListener('appinstalled',function(){S.pwa=null;pwaBtn();var b=$('p
 if(/iphone|ipad|ipod/i.test(navigator.userAgent))window.addEventListener('load',function(){setTimeout(pwaBanner,5000)});
 function buildMnav(items){
   var sh=$('msheet');if(!sh)return;var g=isGuest();document.body.classList.remove('msopen');
-  var who=g?'':'<div class="mwho"><b>'+esc(S.user.nama)+'</b><span>'+(ROLE_NAMA[S.user.role]||'')+(S.user.desa?' \u00b7 '+esc(S.user.desa):'')+'</span></div>';
+  var who=g?'':'<div class="mwho"><span class="mav">'+esc((S.user.nama||'?').trim().charAt(0).toUpperCase())+'</span><div class="mtx"><b>'+esc(S.user.nama)+'</b><span>'+(ROLE_NAMA[S.user.role]||'')+(S.user.desa?' \u00b7 '+esc(S.user.desa):'')+'</span></div></div>';
   sh.innerHTML='<div class="mh"></div>'+who+'<div class="mgrid">'+items.map(function(i){return '<button type="button" class="mt" data-p="'+i[0]+'"><span class="mi">'+svg(i[2],20)+'</span><span>'+i[1]+'</span></button>'}).join('')+'</div>'
     +'<button type="button" id="minstall" class="minst hide">Pasang aplikasi di HP</button>';
   [].forEach.call(sh.querySelectorAll('.mt'),function(b){b.onclick=function(){setMenu(false);go(b.dataset.p)}});
@@ -5203,8 +5162,6 @@ function buildMnav(items){
   syncMnav();
 }
 $('mhome').onclick=function(){setMenu(false);go('beranda')};
-$('mgal').onclick=function(){setMenu(false);go('galeri')};
-$('mauth').onclick=function(){setMenu(false);$('authbtn').click()};
 $('madd').onclick=function(e){e.stopPropagation();setMenu(false);if(S.page!=='usulan')go('usulan');openUslForm()};
 $('mmenu').onclick=function(e){e.stopPropagation();setMenu(!document.body.classList.contains('msopen'))};
 $('msc').onclick=function(){setMenu(false)};
