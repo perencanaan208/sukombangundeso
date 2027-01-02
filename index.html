@@ -882,6 +882,12 @@ table.mt td{font-size:13px}
   @keyframes wPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 #splash,#splash *{box-sizing:border-box}
 #splash h1,#splash p,#splash div{margin-top:0}
+
+/* ---------- Tombol Masuk/Keluar: ikon bulat di kanan atas (semua ukuran layar) ---------- */
+.topbar .tb-login{display:grid;margin-left:auto;cursor:pointer;transition:transform .15s}
+.topbar .tb-login:hover{transform:scale(1.08)}
+.topbar .tb-on:not(.hide)~.tb-login,.topbar .tb-bell:not(.hide)~.tb-login{margin-left:0}
+#rail .authbtn{display:none}
 </style>
 </head>
 <body>
