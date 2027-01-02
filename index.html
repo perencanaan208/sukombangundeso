@@ -888,6 +888,17 @@ table.mt td{font-size:13px}
 .topbar .tb-login:hover{transform:scale(1.08)}
 .topbar .tb-on:not(.hide)~.tb-login,.topbar .tb-bell:not(.hide)~.tb-login{margin-left:0}
 #rail .authbtn{display:none}
+/* ---------- HP: Masuk/Keluar di navigasi bawah, tombol + tetap di tengah ---------- */
+@media(max-width:700px){
+  .topbar .tb-login{display:none}
+  #mnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center}
+  #mnav #mhome{grid-column:1/3;grid-row:1}
+  #mnav #madd{grid-column:3;grid-row:1;min-width:0;width:100%}
+  #mnav #mmenu{grid-column:4;grid-row:1;min-width:0;width:100%;padding:0}
+  #mnav #mauthb{border:0;background:none;box-shadow:none;grid-column:5;grid-row:1;min-width:0;width:100%;padding:0;font-size:12px;font-weight:700}
+  #mnav #mauthb .ai{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--ok)}
+  #mnav #mauthb.out .ai{background:var(--bad)}
+}
 </style>
 </head>
 <body>
@@ -977,6 +988,7 @@ table.mt td{font-size:13px}
     <button type="button" id="mhome" aria-label="Beranda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Beranda</span></button>
     <button type="button" id="madd" aria-label="Tambah saran/usulan"><span class="mc"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="ml">Saran/usulan</span></button>
     <button type="button" id="mmenu" aria-label="Buka menu" aria-haspopup="true" aria-expanded="false" aria-controls="msheet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Menu</span></button>
+    <button type="button" id="mauthb" aria-label="Masuk admin"><span class="ai"></span><span class="al">Masuk</span></button>
     <button type="button" id="mclose" aria-label="Tutup menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </nav>
   <div id="msc"></div>
@@ -1151,6 +1163,7 @@ function applyMode(){
   ab.classList.toggle('in',g);ab.classList.toggle('out',!g);
   ab.querySelector('.ico').innerHTML=svg(g?LOGIN_IC:LOGOUT_IC,18);
   ab.querySelector('.lbl').textContent=g?'Masuk admin':'Keluar';
+  var mb=$('mauthb');mb.className=g?'in':'out';mb.querySelector('.ai').innerHTML=svg(g?LOGIN_IC:LOGOUT_IC,16);mb.querySelector('.al').textContent=g?'Masuk':'Keluar';mb.setAttribute('aria-label',g?'Masuk admin':'Keluar');
   ab.setAttribute('aria-label',g?'Masuk sebagai admin':'Keluar dari aplikasi');
 }
 function enterGuest(){
@@ -5167,6 +5180,7 @@ function buildMnav(items){
   pwaBtn();
   syncMnav();
 }
+$('mauthb').onclick=function(){setMenu(false);$('authbtn').click()};
 $('mhome').onclick=function(){setMenu(false);go('beranda')};
 $('madd').onclick=function(e){e.stopPropagation();setMenu(false);if(S.page!=='usulan')go('usulan');openUslForm()};
 $('mmenu').onclick=function(e){e.stopPropagation();setMenu(!document.body.classList.contains('msopen'))};
