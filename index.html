@@ -1301,11 +1301,11 @@ function buildNav(){
   }
   var rp=$('rprof');
   if(rp){
-    if(isGuest()){rp.classList.add('hide');rp.innerHTML=''}
+    if(isGuest()){rp.innerHTML='<span class="av" aria-hidden="true">'+svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',22)+'</span><span class="tx"><b>Pengunjung</b><small>Mode publik / tamu</small></span>';rp.title='Mode publik / tamu';rp.classList.remove('hide')}
     else{
       var rn2=ROLE_NAMA[S.user.role]||'',nm2=String(S.user.nama||''),dup2=nm2.toLowerCase().indexOf(rn2.toLowerCase())>=0;
       rp.innerHTML='<span class="av" aria-hidden="true">'+esc(nm2.trim().charAt(0).toUpperCase()||'?')+'</span><span class="tx"><b>'+esc(nm2)+'</b><small>'+(dup2?'':esc(rn2)+(S.user.desa?' · ':''))+(S.user.desa?'Desa '+esc(S.user.desa):(dup2?esc(rn2):''))+'</small></span>';
-      rp.classList.remove('hide');
+      rp.title='Akun yang sedang login';rp.classList.remove('hide');
     }
   }
   if(isGuest()){$('pop').innerHTML='';return}
@@ -5160,7 +5160,7 @@ window.addEventListener('appinstalled',function(){S.pwa=null;pwaBtn();var b=$('p
 if(/iphone|ipad|ipod/i.test(navigator.userAgent))window.addEventListener('load',function(){setTimeout(pwaBanner,5000)});
 function buildMnav(items){
   var sh=$('msheet');if(!sh)return;var g=isGuest();document.body.classList.remove('msopen');
-  var who=g?'':'<div class="mwho"><span class="mav">'+esc((S.user.nama||'?').trim().charAt(0).toUpperCase())+'</span><div class="mtx"><b>'+esc(S.user.nama)+'</b><span>'+(ROLE_NAMA[S.user.role]||'')+(S.user.desa?' \u00b7 '+esc(S.user.desa):'')+'</span></div></div>';
+  var who=g?'<div class="mwho"><span class="mav">'+svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',22)+'</span><div class="mtx"><b>Pengunjung</b><span>Mode publik / tamu</span></div></div>':'<div class="mwho"><span class="mav">'+esc((S.user.nama||'?').trim().charAt(0).toUpperCase())+'</span><div class="mtx"><b>'+esc(S.user.nama)+'</b><span>'+(ROLE_NAMA[S.user.role]||'')+(S.user.desa?' \u00b7 '+esc(S.user.desa):'')+'</span></div></div>';
   sh.innerHTML='<div class="mh"></div>'+who+'<div class="mgrid">'+items.map(function(i){return '<button type="button" class="mt" data-p="'+i[0]+'"><span class="mi">'+svg(i[2],20)+'</span><span>'+i[1]+'</span></button>'}).join('')+'</div>'
     +'<button type="button" id="minstall" class="minst hide">Pasang aplikasi di HP</button>';
   [].forEach.call(sh.querySelectorAll('.mt'),function(b){b.onclick=function(){setMenu(false);go(b.dataset.p)}});
